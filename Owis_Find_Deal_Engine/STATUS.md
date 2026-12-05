@@ -1,6 +1,6 @@
 # Project status and handoff
 
-Last updated: 2026-11-09 (step 14b parts 3 + 4 built) · Project branch: **`main`** from step 14,
+Last updated: 2026-12-05 (moved to local Claude Code; VM maintenance) · Project branch: **`main`** from step 14,
 step 2 on (owner, 2026-11-06, Q8: the old project branch
 `claude/cloud-vs-local-7xi988` goes into `main` with PR #8 and stays
 frozen; new step PRs target `main`). Steps 7–12: PRs #9–#11, step 13:
@@ -46,6 +46,42 @@ Regenerate the PDFs: `python3 docs/build_step13_guide_pdf.py`,
 `python3 docs/build_architecture_pdf.py` (needs `reportlab`).
 
 ## Where we are
+
+**2026-12-05 — work moves from Claude cloud sessions to local Claude
+Code on the owner's PC; VM maintenance. ✅**
+- *Local PC:* repository at `main` `07b3c3c`, clean. Go is not
+  installed (run the Go checks in a `golang:1.26` container, or install
+  Go); Docker Desktop installed (start it first); `gh` not logged in yet
+  (`gh auth login` to see CI and open PRs). `.env` / `.env.bk` exist
+  only locally (ignored by git, never committed).
+- *Old branches:* all `claude/*` branches are merged except four with
+  stale STATUS notes or an unrelated poster image (`awesome-edison`,
+  `exciting-wright`, `optimistic-brown`, `sweet-pascal`): nothing to
+  keep, all 14 can be deleted.
+- *Oracle trial ended (~1 Dec):* the VM still runs. Before the
+  maintenance all five containers were `Up 3–4 weeks (healthy)` and
+  `https://globalprodsearch.dawirli.com/docs/` answered `200`.
+- *VM updates:* 30 pending Ubuntu updates installed (`apt upgrade`),
+  then `sudo reboot` (kernel update, "System restart required"). After
+  the reboot all five containers came back by themselves, `Up (healthy)`,
+  and the public URL answered `200`.
+- *Ubuntu 26.04.1 LTS is offered (`do-release-upgrade`): postponed.*
+  24.04 has security updates until April 2029. Do it only after the
+  nightly Postgres backups exist, preferably by building a new VM with
+  26.04 (`bootstrap-vm.sh` + `deploy.sh`, restore the database, move
+  the tunnel, delete the old VM), before real users.
+- *Pay-As-You-Go upgrade: not done yet; the owner checks the account
+  first* (Billing → Subscriptions, Cost Analysis, budget
+  `free-tier-guard`). The upgrade page says "No minimum term, No
+  prepayment required"; adding the card asks for ≈ €96, Oracle's
+  temporary card check (≈ US$100, billed by Oracle's Irish company for
+  EMEA; the VM stays in Dubai), released by the bank afterwards. Within
+  Always Free the monthly cost stays €0; the upgrade stops Oracle from
+  reclaiming the idle VM.
+- *Hetzner fallback note:* the stack needs ≈ 1.5 GB of memory (the
+  containers' `mem_limit`s) plus the OS, so a 1 GB plan (e.g. CPX02) is
+  too small: at least 2 GB (better 4 GB), 40 GB disk, eu-central or
+  Helsinki (20 TB traffic).
 
 **Phase 4, step 14 — deployment, steps 1–4 done (2026-11-08):
 production runs on the Oracle VM, public at
@@ -1590,6 +1626,8 @@ Please report:
 
 - Hosting and domain: decided 2026-11-01 (D6 Oracle, D7 `dawirli.com`,
   changed from `dealcoon.com` 2026-11-06).
-- Oracle Pay-As-You-Go upgrade — before the 30-day trial ends.
+- Oracle Pay-As-You-Go upgrade — the trial ended (~1 Dec 2026), the VM
+  still runs; the owner checks the account first (see 2026-12-05 in
+  "Where we are").
 - D8 paid Apify / SerpApi plans — before real users.
 - Payment provider for paid plans — phase 2.
